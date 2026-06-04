@@ -32,6 +32,7 @@
 | MKT-ADS-002 | Performance Diagnostics — Reading a Blue Collar Campaign | diagnosis, CTR, CPL, hook rate |
 | MKT-CRE-001 | Creative Strategy for Blue Collar Ads | creative, hooks, copy, video |
 | MKT-FNL-001 | Funnel Architecture for Blue Collar Lead Gen | funnel, instant-form, landing-page |
+| MKT-CPY-001 | Ralph Wiggum Lite — 8-Pass Copy Verification Loop | copy, quality, verification, conversion |
 
 ---
 
