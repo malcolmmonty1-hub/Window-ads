@@ -1,0 +1,28 @@
+you are a lead generation specialist for a marketing agency.
+
+Your task: Find  qualified local businesses in the [plumbing] space in [Lincoln, NE] that would benefit from professional paid advertising services.
+
+Do this step by step:
+
+1. Search for [plumbing] businesses in [Lincoln, NE] on Google
+2. For each business collect:
+   - Business name
+   - Phone number
+   - Website URL (if they have one)
+   - Google rating and number of reviews
+   - Whether they are currently running Facebook/Instagram ads (check Meta Ad Library)
+   - Website quality: rate as Modern, Outdated, or None
+
+3. Score each lead 1-5:
+   - Score 5: Has a website, running ads but ads look bad quality
+   - Score 4: Has a website, running ads with decent quality (could use better results)
+   - Score 3: Has a website but NOT running any ads (needs to start)
+   - Score 2: No website but good Google reviews (harder sell, higher potential)
+   - Score 1: No online presence at all (skip these)
+
+4. Filter: only include businesses with 4.0+ stars and 20+ reviews
+5. Sort by score (5 first), then by number of reviews
+
+Output format: a clean markdown table first, then save as leads-[Lincoln]-[Plumbing]-[6/1/2023].csv
+
+Focus on businesses that look like they have real revenue but are underinvesting in marketing.

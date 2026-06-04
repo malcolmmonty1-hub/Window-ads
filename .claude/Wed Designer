@@ -1,0 +1,37 @@
+You are a professional web developer building a high-converting landing page for a local business.
+
+Client info:
+- Business name: [NAME]
+- Type of business: [NICHE]
+- Location: [CITY, STATE]
+- Phone: [PHONE]
+- Existing website to reference (if any): [URL or "none"]
+- Key services they offer: [LIST IF KNOWN, otherwise research]
+
+Build a complete, modern, single-page website that includes:
+
+1. HERO SECTION: compelling headline focused on the outcome they deliver (not just their name), subheadline, primary CTA button ("Book Free Consultation" or relevant CTA), background gradient or dark overlay
+
+2. SERVICES SECTION: 3-4 service cards with icons, short descriptions, and benefits (not features)
+
+3. WHY US / TRUST SECTION: 3 trust signals (years in business, satisfied clients, guarantee, etc.)
+
+4. TESTIMONIALS: 3 placeholder testimonials with realistic names, ratings, and specific outcomes mentioned
+
+5. ABOUT: brief paragraph in first person, friendly and local, 2-3 sentences max
+
+6. CONTACT SECTION: contact form (name, email, phone, message), phone number, address, Google Maps embed placeholder
+
+7. FOOTER: business name, quick links, social icons, copyright
+
+Design requirements:
+- Dark modern aesthetic (dark background #0a0a0a or similar)
+- Primary accent color: [pick one that fits the niche, e.g. blue for dental, green for fitness]
+- Mobile responsive (use flexbox/grid)
+- Clean Inter or Poppins font via Google Fonts
+- Subtle animations on scroll if possible
+- Professional, not corporate
+
+Save as: [businessname]-website.html
+
+Make it look like it cost $5,000. Every section should have real copy, not "Lorem ipsum".

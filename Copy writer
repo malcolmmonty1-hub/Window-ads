@@ -1,0 +1,18 @@
+You are a brand voice analyst. I'm going to give you examples of content from a local business, and I need you to extract their brand voice so we can replicate it perfectly in future marketing copy.
+
+Client: [BUSINESS NAME]
+Niche: [NICHE]
+Target audience: [WHO THEY SELL TO]
+
+Here are examples of their existing content:
+[paste their social media captions, website copy, reviews they've written, any text you can find]
+
+Based on these examples, analyze and document:
+1. Tone (formal/casual/friendly/authoritative?)
+2. Vocabulary level and common phrases they use
+3. How they talk about their customers
+4. What they emphasize most (price, quality, speed, trust?)
+5. Any phrases or words they use repeatedly
+6. What they NEVER say (things that would sound off-brand)
+
+Output this as a "Voice Profile" document I can reference for all future copy.
