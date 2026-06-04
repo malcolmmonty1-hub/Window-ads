@@ -49,6 +49,7 @@
 |----|-------|------|
 | OPS-ONB-001 | Client Onboarding SOP | onboarding, SOP, setup |
 | OPS-DEL-001 | Monthly Delivery & Reporting SOP | reporting, delivery, retention |
+| OPS-FRM-001 | Compound Engineering — 4-Phase Framework (40/20/20/20) | framework, planning, workflow, documentation |
 
 ---
 
