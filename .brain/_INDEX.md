@@ -33,6 +33,8 @@
 | MKT-CRE-001 | Creative Strategy for Blue Collar Ads | creative, hooks, copy, video |
 | MKT-FNL-001 | Funnel Architecture for Blue Collar Lead Gen | funnel, instant-form, landing-page |
 | MKT-CPY-001 | Ralph Wiggum Lite — 8-Pass Copy Verification Loop | copy, quality, verification, conversion |
+| MKT-CPY-002 | Copywriter Lite — 4-Master Direct Response System (Schwartz/Georgi/Halbert/Bencivenga) | copy, direct-response, frameworks |
+| MKT-VOC-001 | Voice of Customer Research — Firecrawl Research Lite | voc, research, customer-language, reddit |
 
 ---
 
@@ -50,6 +52,7 @@
 | OPS-ONB-001 | Client Onboarding SOP | onboarding, SOP, setup |
 | OPS-DEL-001 | Monthly Delivery & Reporting SOP | reporting, delivery, retention |
 | OPS-FRM-001 | Compound Engineering — 4-Phase Framework (40/20/20/20) | framework, planning, workflow, documentation |
+| OPS-MCP-001 | MCP Stack — The 3 MCPs Every Agency Needs (Meta Ads, Firecrawl, Playwright) | mcp, tools, setup |
 
 ---
 
