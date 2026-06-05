@@ -11,24 +11,26 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #080c12;
-      --bg2: #0d1520;
-      --bg3: #111c2e;
-      --accent: #38bdf8;
-      --accent-dark: #0ea5e9;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --text: #f0f6ff;
-      --text-muted: #8ba3be;
-      --border: rgba(56, 189, 248, 0.15);
-      --white: #ffffff;
-      --radius: 12px;
+      --navy:    #0c2340;
+      --navy2:   #0f2d52;
+      --blue:    #0284c7;
+      --blue-lt: #38bdf8;
+      --blue-bg: #f0f8ff;
+      --blue-bg2:#e1f2fc;
+      --white:   #ffffff;
+      --text:    #1a2e44;
+      --muted:   #5a7a96;
+      --border:  #c8e3f5;
+      --gold:    #f59e0b;
+      --radius:  14px;
+      --glow:    rgba(2, 132, 199, 0.12);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg);
+      background: var(--white);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
@@ -37,44 +39,36 @@
     /* ── NAV ── */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 5%;
       height: 72px;
-      background: rgba(8, 12, 18, 0.9);
+      background: rgba(12, 35, 64, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
     .nav-logo {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--white);
       letter-spacing: -0.02em;
     }
+    .nav-logo span { color: var(--blue-lt); }
 
-    .nav-logo span { color: var(--accent); }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
 
     .nav-phone {
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.7);
       font-size: 0.9rem;
       font-weight: 500;
       text-decoration: none;
       transition: color 0.2s;
     }
-
-    .nav-phone:hover { color: var(--accent); }
+    .nav-phone:hover { color: var(--blue-lt); }
 
     .btn {
       display: inline-flex;
@@ -88,34 +82,15 @@
       cursor: pointer;
       transition: all 0.2s;
       border: none;
+      font-family: inherit;
     }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #020810;
-    }
-
-    .btn-primary:hover {
-      background: var(--white);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-    }
-
-    .btn-outline:hover {
-      background: var(--accent-glow);
-      transform: translateY(-1px);
-    }
-
-    .btn-lg {
-      padding: 16px 36px;
-      font-size: 1rem;
-      border-radius: 10px;
-    }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-lt); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); transform: translateY(-1px); }
+    .btn-outline-blue { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline-blue:hover { background: var(--glow); transform: translateY(-1px); }
+    .btn-lg { padding: 16px 36px; font-size: 1rem; border-radius: 10px; }
 
     /* ── HERO ── */
     .hero {
@@ -125,195 +100,134 @@
       padding: 140px 5% 100px;
       position: relative;
       overflow: hidden;
+      background:
+        linear-gradient(to right, rgba(12,35,64,0.88) 0%, rgba(12,35,64,0.55) 60%, rgba(12,35,64,0.2) 100%),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px;
-      right: -100px;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -100px;
-      left: -100px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      max-width: 780px;
-      position: relative;
-      z-index: 1;
-    }
+    .hero-inner { max-width: 680px; position: relative; z-index: 1; }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
+      background: rgba(56,189,248,0.18);
+      border: 1px solid rgba(56,189,248,0.4);
       border-radius: 100px;
       padding: 6px 16px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 28px;
-      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue-lt);
+      margin-bottom: 24px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-
     .hero-badge::before {
       content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
+      width: 6px; height: 6px;
+      background: var(--blue-lt);
       border-radius: 50%;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: -0.03em;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       color: var(--white);
     }
-
-    h1 .highlight {
-      color: var(--accent);
-    }
+    h1 .highlight { color: var(--blue-lt); }
 
     .hero-sub {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 580px;
-      margin-bottom: 40px;
-      line-height: 1.7;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 540px;
+      margin-bottom: 38px;
+      line-height: 1.75;
     }
 
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
-    .hero-note {
+    .hero-trust {
       margin-top: 48px;
       display: flex;
-      align-items: center;
-      gap: 28px;
       flex-wrap: wrap;
+      gap: 24px;
     }
-
-    .hero-note-item {
+    .hero-trust-item {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.75);
       font-weight: 500;
     }
-
-    .hero-note-item .check {
-      color: var(--accent);
-      font-size: 1rem;
-    }
+    .hero-trust-item .ck { color: var(--blue-lt); font-size: 1rem; }
 
     /* ── TRUST BAR ── */
     .trust-bar {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 36px 5%;
+      background: var(--navy);
+      padding: 32px 5%;
     }
-
     .trust-bar-inner {
       max-width: 1100px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
-
     .trust-item {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-
     .trust-icon {
-      width: 46px;
-      height: 46px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
+      width: 46px; height: 46px;
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(56,189,248,0.25);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
       flex-shrink: 0;
     }
-
-    .trust-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.3;
-    }
-
-    .trust-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .trust-label { font-size: 0.9rem; font-weight: 700; color: var(--white); line-height: 1.3; }
+    .trust-sub { font-size: 0.77rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
 
     /* ── SECTIONS ── */
-    section {
-      padding: 100px 5%;
-    }
+    section { padding: 96px 5%; }
 
-    .section-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
 
     .section-tag {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      color: var(--blue);
+      margin-bottom: 10px;
     }
 
     h2 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: var(--white);
+      color: var(--navy);
       line-height: 1.15;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-desc {
       font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 56px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 52px;
     }
 
     /* ── SERVICES ── */
+    .services-section { background: var(--blue-bg); }
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -321,148 +235,129 @@
     }
 
     .service-card {
-      background: var(--bg2);
+      background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px 32px;
-      transition: all 0.3s;
-      position: relative;
       overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 2px 16px rgba(2,132,199,0.06);
     }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
     .service-card:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      transform: translateY(-4px);
-      background: var(--bg3);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(2,132,199,0.14);
+      border-color: var(--blue-lt);
     }
 
-    .service-card:hover::before { opacity: 1; }
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: var(--blue-bg2);
+    }
 
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .service-body { padding: 28px 26px 30px; }
+
+    .service-icon-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-
+    .service-icon-wrap {
+      width: 42px; height: 42px;
+      background: var(--blue-bg2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
     .service-title {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 12px;
+      color: var(--navy);
       letter-spacing: -0.01em;
     }
-
     .service-desc {
-      font-size: 0.93rem;
-      color: var(--text-muted);
+      font-size: 0.92rem;
+      color: var(--muted);
       line-height: 1.7;
     }
 
     /* ── WHY US ── */
-    .why-section { background: var(--bg2); }
-
     .why-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      gap: 72px;
       align-items: center;
     }
 
-    .why-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
+    .why-list { display: flex; flex-direction: column; gap: 28px; }
 
-    .why-item {
-      display: flex;
-      gap: 20px;
-    }
+    .why-item { display: flex; gap: 18px; }
 
     .why-num {
-      width: 42px;
-      height: 42px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
+      width: 40px; height: 40px;
+      background: var(--blue-bg2);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--blue);
       flex-shrink: 0;
     }
-
     .why-content h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 6px;
+      color: var(--navy);
+      margin-bottom: 5px;
     }
-
     .why-content p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
+      font-size: 0.91rem;
+      color: var(--muted);
       line-height: 1.65;
     }
 
-    .why-visual {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 48px 40px;
+    .why-photo {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(2,132,199,0.15);
+      display: block;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--navy);
+      padding: 56px 5%;
+    }
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
       text-align: center;
     }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .stat-box {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px 20px;
-    }
-
+    .stat-item {}
     .stat-num {
-      font-size: 2.2rem;
+      font-size: 2.6rem;
       font-weight: 900;
-      color: var(--accent);
+      color: var(--blue-lt);
       letter-spacing: -0.03em;
       line-height: 1;
     }
-
     .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 6px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 8px;
       font-weight: 500;
     }
 
     /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--blue-bg); }
+
     .testimonials-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -470,88 +365,67 @@
     }
 
     .testimonial-card {
-      background: var(--bg2);
+      background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 32px 28px;
-      transition: border-color 0.3s;
+      box-shadow: 0 2px 12px rgba(2,132,199,0.06);
+      transition: all 0.3s;
     }
-
     .testimonial-card:hover {
-      border-color: rgba(56, 189, 248, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(2,132,199,0.12);
+      border-color: var(--blue-lt);
     }
 
-    .stars {
-      color: #fbbf24;
-      font-size: 1rem;
-      margin-bottom: 18px;
-      letter-spacing: 2px;
-    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
 
     .testimonial-text {
       font-size: 0.97rem;
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 24px;
       font-style: italic;
     }
 
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
 
     .author-avatar {
-      width: 40px;
-      height: 40px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
+      width: 42px; height: 42px;
+      background: var(--blue-bg2);
+      border: 2px solid var(--border);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .author-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .author-type {
+      display: flex; align-items: center; justify-content: center;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--blue);
     }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .author-type { font-size: 0.78rem; color: var(--muted); }
 
     /* ── CTA BAND ── */
     .cta-band {
-      background: var(--bg3);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 80px 5%;
+      background:
+        linear-gradient(rgba(12,35,64,0.82), rgba(12,35,64,0.82)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 100px 5%;
       text-align: center;
     }
-
-    .cta-band h2 { margin-bottom: 12px; }
-
+    .cta-band .section-tag { color: var(--blue-lt); }
+    .cta-band h2 { color: var(--white); margin-bottom: 14px; }
     .cta-band p {
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.75);
       font-size: 1.05rem;
       margin-bottom: 36px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
+      max-width: 480px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.7;
     }
-
-    .cta-band .hero-ctas {
-      justify-content: center;
-    }
+    .cta-band .hero-ctas { justify-content: center; }
 
     /* ── CONTACT ── */
+    .contact-section { background: var(--blue-bg); }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -559,118 +433,93 @@
       align-items: start;
     }
 
+    .contact-info .section-tag { margin-bottom: 10px; }
     .contact-info h3 {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
-      color: var(--white);
-      margin-bottom: 16px;
+      color: var(--navy);
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
     }
-
-    .contact-info p {
-      color: var(--text-muted);
+    .contact-info > p {
+      color: var(--muted);
       font-size: 0.95rem;
       line-height: 1.7;
       margin-bottom: 36px;
     }
 
-    .contact-detail {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 
-    .contact-detail-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.08);
     }
-
+    .contact-detail-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 2px; font-weight: 500; }
     .contact-detail-text a,
     .contact-detail-text span {
       display: block;
       font-size: 0.95rem;
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
       transition: color 0.2s;
     }
-
-    .contact-detail-text a:hover { color: var(--accent); }
-
-    .contact-detail-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
+    .contact-detail-text a:hover { color: var(--blue); }
 
     .contact-form {
-      background: var(--bg2);
+      background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 40px;
+      box-shadow: 0 4px 24px rgba(2,132,199,0.08);
     }
 
-    .form-group {
-      margin-bottom: 20px;
-    }
+    .form-group { margin-bottom: 18px; }
 
     label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      letter-spacing: 0.02em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 7px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     input, textarea, select {
       width: 100%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
+      background: var(--blue-bg);
+      border: 1.5px solid var(--border);
       border-radius: 8px;
-      padding: 13px 16px;
+      padding: 12px 15px;
       color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
       transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
     }
-
-    input::placeholder, textarea::placeholder { color: #4a6278; }
-
-    input:focus, textarea:focus {
-      border-color: var(--accent-dark);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+    input::placeholder, textarea::placeholder { color: #9ab8d0; }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.1);
+      background: var(--white);
     }
+    textarea { resize: vertical; min-height: 110px; }
 
-    textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-submit {
-      width: 100%;
-      margin-top: 8px;
-    }
+    .form-submit { width: 100%; margin-top: 6px; }
 
     /* ── FOOTER ── */
     footer {
+      background: var(--navy);
       padding: 48px 5%;
-      border-top: 1px solid var(--border);
     }
-
     .footer-inner {
       max-width: 1100px;
       margin: 0 auto;
@@ -680,70 +529,54 @@
       flex-wrap: wrap;
       gap: 20px;
     }
+    .footer-logo { font-size: 1rem; font-weight: 800; color: var(--white); }
+    .footer-logo span { color: var(--blue-lt); }
 
-    .footer-logo {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .footer-logo span { color: var(--accent); }
-
-    .footer-links {
-      display: flex;
-      gap: 28px;
-    }
-
+    .footer-links { display: flex; gap: 28px; }
     .footer-links a {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.55);
       text-decoration: none;
       transition: color 0.2s;
     }
+    .footer-links a:hover { color: var(--blue-lt); }
 
-    .footer-links a:hover { color: var(--accent); }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .trust-bar-inner { grid-template-columns: repeat(2, 1fr); }
-      .services-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; max-width: 520px; }
       .why-grid { grid-template-columns: 1fr; gap: 40px; }
-      .testimonials-grid { grid-template-columns: 1fr; }
+      .why-photo { height: 320px; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 520px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
     }
 
     @media (max-width: 600px) {
       nav { padding: 0 4%; }
       .nav-phone { display: none; }
-      section { padding: 72px 4%; }
+      section { padding: 70px 4%; }
       .hero { padding: 120px 4% 80px; }
       .trust-bar { padding: 28px 4%; }
-      .trust-bar-inner { grid-template-columns: 1fr; gap: 18px; }
+      .trust-bar-inner { grid-template-columns: 1fr; gap: 16px; }
       .form-row { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-links { justify-content: center; }
-      .stat-grid { grid-template-columns: 1fr; }
-      .contact-form { padding: 28px 24px; }
+      .contact-form { padding: 28px 22px; }
+      .stats-strip { padding: 48px 4%; }
     }
 
-    /* ── FADE IN ── */
+    /* ── ANIMATIONS ── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-
-    .fade-up {
-      animation: fadeUp 0.6s ease both;
-    }
-
-    .fade-up-2 { animation-delay: 0.1s; }
-    .fade-up-3 { animation-delay: 0.2s; }
-    .fade-up-4 { animation-delay: 0.3s; }
+    .fu  { animation: fadeUp 0.6s ease both; }
+    .fu2 { animation-delay: 0.1s; }
+    .fu3 { animation-delay: 0.2s; }
+    .fu4 { animation-delay: 0.32s; }
   </style>
 </head>
 <body>
@@ -760,22 +593,22 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge fade-up">Lincoln's #1 Window Cleaners</div>
-      <h1 class="fade-up fade-up-2">
+      <div class="hero-badge fu">Lincoln's #1 Window Cleaners</div>
+      <h1 class="fu fu2">
         Crystal Clear.<br />
         <span class="highlight">Every Single Pane.</span>
       </h1>
-      <p class="hero-sub fade-up fade-up-3">
-        Vanguard Window Cleaning serves homes and businesses across Lincoln with professional results you can actually see. On time, every time — or we make it right.
+      <p class="hero-sub fu fu3">
+        Vanguard Window Cleaning serves homes and businesses across Lincoln with results you can actually see. On time, every time — or we make it right.
       </p>
-      <div class="hero-ctas fade-up fade-up-4">
+      <div class="hero-ctas fu fu4">
         <a class="btn btn-primary btn-lg" href="tel:4022820800">Call (402) 282-0800</a>
         <a class="btn btn-outline btn-lg" href="#contact">Get a Free Quote</a>
       </div>
-      <div class="hero-note fade-up fade-up-4">
-        <div class="hero-note-item"><span class="check">✓</span> Licensed &amp; Insured</div>
-        <div class="hero-note-item"><span class="check">✓</span> 100% Satisfaction Guarantee</div>
-        <div class="hero-note-item"><span class="check">✓</span> Award-Winning Service</div>
+      <div class="hero-trust fu fu4">
+        <div class="hero-trust-item"><span class="ck">✓</span> Licensed &amp; Insured</div>
+        <div class="hero-trust-item"><span class="ck">✓</span> 100% Satisfaction Guaranteed</div>
+        <div class="hero-trust-item"><span class="ck">✓</span> Award-Winning</div>
       </div>
     </div>
   </section>
@@ -794,7 +627,7 @@
         <div class="trust-icon">⭐</div>
         <div>
           <div class="trust-label">5-Star Rated</div>
-          <div class="trust-sub">Consistently top-reviewed in Lincoln</div>
+          <div class="trust-sub">Top-reviewed in Lincoln</div>
         </div>
       </div>
       <div class="trust-item">
@@ -808,107 +641,143 @@
         <div class="trust-icon">🏆</div>
         <div>
           <div class="trust-label">Award-Winning</div>
-          <div class="trust-sub">Raising the standard in Lincoln</div>
+          <div class="trust-sub">Raising the standard</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- SERVICES -->
-  <section id="services">
+  <section class="services-section" id="services">
     <div class="section-inner">
       <div class="section-tag">What We Do</div>
       <h2>Services Built Around Your Property</h2>
-      <p class="section-desc">Whether it's your home, your storefront, or a full commercial facility — we show up on time, do the job right, and leave without a trace.</p>
+      <p class="section-desc">Homes, storefronts, offices, facilities — we show up on time, do the job right, and leave without a trace.</p>
 
       <div class="services-grid">
         <div class="service-card">
-          <div class="service-icon">🏠</div>
-          <div class="service-title">Residential Window Cleaning</div>
-          <p class="service-desc">
-            Your home deserves more than streaks and missed edges. We clean every pane inside and out — frames, screens, and sills included. Flexible scheduling that fits your life, not ours.
-          </p>
+          <img
+            class="service-img"
+            src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"
+            alt="Residential home with clean windows"
+            loading="lazy"
+          />
+          <div class="service-body">
+            <div class="service-icon-row">
+              <div class="service-icon-wrap">🏠</div>
+              <div class="service-title">Residential</div>
+            </div>
+            <p class="service-desc">Your home deserves more than streaks and missed edges. We clean every pane inside and out — frames, screens, and sills included. Scheduling that fits your life.</p>
+          </div>
         </div>
+
         <div class="service-card">
-          <div class="service-icon">🏢</div>
-          <div class="service-title">Commercial Window Cleaning</div>
-          <p class="service-desc">
-            First impressions happen at the window. We keep your office, storefront, or facility spotless with professional service that doesn't disrupt your operation. Consistent. Reliable. Done right.
-          </p>
+          <img
+            class="service-img"
+            src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=700&q=80"
+            alt="Commercial building with clean windows"
+            loading="lazy"
+          />
+          <div class="service-body">
+            <div class="service-icon-row">
+              <div class="service-icon-wrap">🏢</div>
+              <div class="service-title">Commercial</div>
+            </div>
+            <p class="service-desc">First impressions happen at the window. We keep your office, storefront, or facility spotless — professional service that never disrupts your operation.</p>
+          </div>
         </div>
+
         <div class="service-card">
-          <div class="service-icon">🔄</div>
-          <div class="service-title">Recurring Maintenance Plans</div>
-          <p class="service-desc">
-            The best-looking properties in Lincoln stay that way because of regular service. Set a schedule once — monthly, quarterly, or seasonal — and never think about it again.
-          </p>
+          <img
+            class="service-img"
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80"
+            alt="Clean bright windows recurring service"
+            loading="lazy"
+          />
+          <div class="service-body">
+            <div class="service-icon-row">
+              <div class="service-icon-wrap">🔄</div>
+              <div class="service-title">Recurring Plans</div>
+            </div>
+            <p class="service-desc">The best-looking properties stay that way because of regular service. Set a schedule once — monthly, quarterly, or seasonal — and never think about it again.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Average Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction Guaranteed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">#1</div>
+        <div class="stat-label">Window Cleaner in Lincoln</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Missed Appointments</div>
+      </div>
+    </div>
+  </div>
+
   <!-- WHY US -->
-  <section class="why-section" id="about">
+  <section id="about">
     <div class="section-inner">
       <div class="why-grid">
         <div>
           <div class="section-tag">Why Vanguard</div>
-          <h2>We Raise the Standard. That's Not a Slogan.</h2>
+          <h2>We Raise the Standard.<br />That's Not a Slogan.</h2>
           <p class="section-desc">Most window cleaners show up late, miss spots, and disappear. We built Vanguard on the opposite of that.</p>
           <div class="why-list">
             <div class="why-item">
               <div class="why-num">01</div>
               <div class="why-content">
                 <h3>We Show Up When We Say We Will</h3>
-                <p>No waiting around. No last-minute reschedules. You get a time window and we honor it — every single job.</p>
+                <p>No waiting around. No last-minute reschedules. You get a time window and we honor it — every single job, every single time.</p>
               </div>
             </div>
             <div class="why-item">
               <div class="why-num">02</div>
               <div class="why-content">
                 <h3>Fully Licensed &amp; Insured</h3>
-                <p>Every job is covered. No liability on your end. No shortcuts on ours. That's the Vanguard standard.</p>
+                <p>Every job is fully covered. No liability on your end. No shortcuts on ours. That's the Vanguard standard.</p>
               </div>
             </div>
             <div class="why-item">
               <div class="why-num">03</div>
               <div class="why-content">
                 <h3>100% Satisfaction or We Come Back</h3>
-                <p>If anything isn't right, we return and make it right. No arguing. No runaround. Just clean windows.</p>
+                <p>If anything isn't right, we return and fix it. No arguing. No runaround. Just clean windows — guaranteed.</p>
               </div>
             </div>
           </div>
         </div>
-        <div class="why-visual">
-          <div class="stat-grid">
-            <div class="stat-box">
-              <div class="stat-num">5★</div>
-              <div class="stat-label">Average Rating</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">100%</div>
-              <div class="stat-label">Satisfaction Guaranteed</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">#1</div>
-              <div class="stat-label">In Lincoln</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num">2x</div>
-              <div class="stat-label">Award-Winning</div>
-            </div>
-          </div>
+        <div>
+          <img
+            class="why-photo"
+            src="https://images.unsplash.com/photo-1527515637462-cff94aca2db3?auto=format&fit=crop&w=700&q=80"
+            alt="Professional window cleaning service"
+            loading="lazy"
+          />
         </div>
       </div>
     </div>
   </section>
 
   <!-- TESTIMONIALS -->
-  <section id="reviews">
+  <section class="testimonials-section" id="reviews">
     <div class="section-inner">
       <div class="section-tag">Real Reviews</div>
-      <h2>What Lincoln Homeowners Are Saying</h2>
-      <p class="section-desc">Don't take our word for it. Here's what our customers actually say after we're done.</p>
+      <h2>What Lincoln Customers Are Saying</h2>
+      <p class="section-desc">Don't take our word for it. Here's what our customers say after every job.</p>
 
       <div class="testimonials-grid">
         <div class="testimonial-card">
@@ -952,7 +821,7 @@
   <div class="cta-band">
     <div class="section-tag">Ready to Get Started?</div>
     <h2>Your Cleanest Windows Start With One Call</h2>
-    <p>We serve residential and commercial properties across Lincoln. Get a free quote today — no obligation, no runaround.</p>
+    <p>Serving residential and commercial properties across Lincoln. Free quote — no obligation, no runaround.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary btn-lg" href="tel:4022820800">Call (402) 282-0800</a>
       <a class="btn btn-outline btn-lg" href="#contact">Request a Quote Online</a>
@@ -960,33 +829,31 @@
   </div>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section class="contact-section" id="contact">
     <div class="section-inner">
       <div class="contact-grid">
         <div class="contact-info">
           <div class="section-tag">Get In Touch</div>
           <h3>Request Your Free Quote</h3>
-          <p>Ready to see the difference? Reach out and we'll get back to you fast. No spam, no pushy follow-ups — just a straight answer on what it'll cost.</p>
+          <p>Reach out and we'll get back to you fast. No spam, no pressure — just a straight answer on what it'll cost.</p>
 
           <div class="contact-detail">
-            <div class="contact-detail-icon">📞</div>
-            <div class="contact-detail-text">
+            <div class="contact-icon">📞</div>
+            <div>
               <div class="contact-detail-label">Phone</div>
               <a href="tel:4022820800">(402) 282-0800</a>
             </div>
           </div>
-
           <div class="contact-detail">
-            <div class="contact-detail-icon">✉️</div>
-            <div class="contact-detail-text">
+            <div class="contact-icon">✉️</div>
+            <div>
               <div class="contact-detail-label">Email</div>
               <a href="mailto:Info@vanguardwindowcleaning.com">Info@vanguardwindowcleaning.com</a>
             </div>
           </div>
-
           <div class="contact-detail">
-            <div class="contact-detail-icon">📍</div>
-            <div class="contact-detail-text">
+            <div class="contact-icon">📍</div>
+            <div>
               <div class="contact-detail-label">Service Area</div>
               <span>Lincoln, Nebraska</span>
             </div>
@@ -1016,12 +883,12 @@
                 <option>Residential Window Cleaning</option>
                 <option>Commercial Window Cleaning</option>
                 <option>Recurring Maintenance Plan</option>
-                <option>Not sure — get a recommendation</option>
+                <option>Not sure — help me decide</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="message">Anything else we should know?</label>
-              <textarea id="message" placeholder="Number of windows, property type, any special access notes..."></textarea>
+              <label for="message">Anything else?</label>
+              <textarea id="message" placeholder="Number of windows, property type, access notes..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-lg form-submit">Send My Quote Request</button>
           </form>
@@ -1040,7 +907,7 @@
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
       </div>
-      <div class="footer-copy">© 2026 Vanguard Window Cleaning · Lincoln, NE · (402) 282-0800</div>
+      <div class="footer-copy">© 2026 Vanguard Window Cleaning · Lincoln, NE</div>
     </div>
   </footer>
 
